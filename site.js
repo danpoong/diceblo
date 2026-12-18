@@ -10,29 +10,12 @@ if(!reduce.matches){
     one('.cinders').append(spark)
   }
 }
-function moveTo(sec){
- if(player.readyState)player.currentTime=sec;
- else {
-   const onReady=()=>{if(theater.open)player.currentTime=sec};
-   player.addEventListener('loadedmetadata',onReady,{once:true});
- }
-}
-function playFrom(sec,user=true){
- if(!theater.open)theater.showModal();
- moveTo(sec);
- if(user)player.play().catch(()=>{});
- else player.load();
-}
-for(const a of all('[data-seek]'))a.onclick=e=>{
+one('.watch').onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.button>0||!theater.showModal)return;
- e.preventDefault();playFrom(+a.dataset.seek)
+ e.preventDefault();
+ theater.showModal();
+ player.play().catch(()=>{});
 };
-const chapters=all('[data-at]');
-for(const c of chapters)c.onclick=()=>playFrom(+c.dataset.at);
-player.addEventListener('timeupdate',()=>{
- const current=chapters.filter(b=>+b.dataset.at<=player.currentTime).pop();
- for(const c of chapters)c.setAttribute('aria-current',String(c===current))
-});
 theater.addEventListener('close',()=>{
  player.pause();
  if(location.hash==='#trailer')history.replaceState(null,'',location.href.split('#')[0])
@@ -119,4 +102,4 @@ for(const b of options)b.onclick=()=>{
  else if(gear.readyState)gear.currentTime=0;
  if(canAuto())gear.play().catch(()=>{});
 };
-if(location.hash==='#trailer'&&theater.showModal)playFrom(0,false);
+if(location.hash==='#trailer'&&theater.showModal){theater.showModal();player.load()}
