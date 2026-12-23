@@ -2,86 +2,238 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diceblo (working title) — OROOM</title>
-<meta name="description" content="Flick a die through a dungeon full of demons. A single-player action RPG for PC and mobile by OROOM.">
-<meta name="theme-color" content="#0d0c0c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diceblo: you are the die</title>
+<meta name="description" content="A dungeon crawler whose hero is six-sided, waist-high and extremely heavy. Pull back, let go, and go through whatever is standing there. For PC and mobile, by OROOM.">
+<meta name="theme-color" content="#0b0a0e">
 <link rel="canonical" href="https://danpoong.net/diceblo/">
-<meta property="og:title" content="Diceblo — Gameplay by OROOM">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="OROOM">
+<meta property="og:title" content="Diceblo: you are the die">
+<meta property="og:description" content="A dungeon crawler whose hero is six-sided, waist-high and extremely heavy. Watch the trailer or play the preview on Windows and Android.">
 <meta property="og:url" content="https://danpoong.net/diceblo/">
-<meta property="og:image" content="https://danpoong.net/diceblo/images/title.jpg">
-<meta property="og:description" content="Flick a die through crowds of demons. Equip runes and fight through the siege of Northgate.">
-<link rel="preload" href="images/title.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="lettering.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="lettering.css"></noscript>
-<script defer src="site.js?v=2"></script>
+<meta property="og:image" content="https://danpoong.net/diceblo/images/title.jpg?v=2">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Brass letters spell Diceblo on a dungeon floor. Below them it says You are the, and a wooden die lands where the last word should be, scattering red imps.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" as="image" href="art/title_diceblo.webp" fetchpriority="high">
+<link rel="preload" as="image" href="art/rim.webp">
+<link rel="preload" as="script" href="js/table.js?v=6">
+<link rel="preload" as="script" href="js/page.js?v=6">
+<link rel="preload" as="image" href="art/die/wood_map.webp" fetchpriority="high">
+<link rel="preload" as="image" href="art/die/wood_glow.webp" fetchpriority="high">
+<link rel="preload" as="image" href="art/mobs/imp.webp">
+<link rel="preload" as="font" href="fonts/Jeonju_gakB.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/Jeonju_gakR.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6">
+<script>document.documentElement.className = 'js'</script>
 </head>
-<body id="top">
-<header>
-<a class="word" href="#top" aria-label="OROOM, back to top">OROOM</a>
-<nav aria-label="Page"><a href="#play">Gameplay</a><a href="#build">Sets</a><a href="#siege">Gallery</a><a href="#press">Press kit</a></nav>
-</header>
-<div class="hero">
-<h1><img src="images/title.jpg" width="1920" height="1080" alt="Diceblo" fetchpriority="high"></h1>
-<div class="cinders" aria-hidden="true"></div>
-<div class="hook">
-<p>Flick a die through a dungeon full of demons.</p>
-<div class="actions"><a class="watch" href="Diceblo-Gameplay.mp4"><span class="triangle" aria-hidden="true"></span>Watch gameplay</a>
-<a class="download" href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Windows-x64.zip" aria-label="Download the Windows 64-bit test build as a ZIP, version 0.3.5" title="Windows x64 test build 0.3.5"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.5 10.5 3.3V11H2zm10.1-1.4L22 1.7V11h-9.9zM2 12.6h8.5v7.8L2 19.2zm10.1 0H22V22l-9.9-1.4z"/></svg>Windows ZIP</a>
-<a class="download" href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Android.apk" aria-label="Download the Android test APK, version 0.3.5" title="Android test build 0.3.5"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 17c.2-3.5 2.1-6.6 5.1-8.1L5.4 5.8a.62.62 0 0 1 1.1-.6l1.75 3.15a11.62 11.62 0 0 1 7.5 0l1.75-3.15a.62.62 0 0 1 1.1.6l-1.71 3.1C19.9 10.4 21.8 13.5 22 17H2zm5.35-4.78a.94.94 0 1 0 .01 1.88.94.94 0 0 0-.01-1.88zm9.3 0a.94.94 0 1 0 .01 1.88.94.94 0 0 0-.01-1.88z" fill-rule="evenodd"/></svg>Android APK</a></div>
-<p class="hero-meta">Single-player action RPG <span>◆</span> PC &amp; mobile</p>
-<small>Working title, subject to change</small>
-</div>
-</div>
+<body>
+<a class="skip" href="#play">Skip to the trailer and downloads</a>
+
+<button id="die" type="button" aria-label="The die. Drag it back and let go to throw it. On a keyboard, hold Space, aim with the arrow keys, and let go."></button>
+<button id="sound" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg><span>Sound</span></button>
+
 <main>
-<section id="play" class="chapter">
-<figure><a href="images/storm-hit.jpg" id="shotLink"><img src="images/storm-hit.jpg" id="shot" width="1920" height="1080" alt="Aiming the die at a Shadow Stalker"></a>
-<div class="controls" aria-label="Shot sequence"><button aria-pressed="true" data-img="storm-hit" data-alt="Aiming the die at a Shadow Stalker">Aim</button><button aria-pressed="false" data-img="storm-land" data-alt="The die hits a group of enemies">Impact</button><button aria-pressed="false" data-img="storm-end" data-alt="The next shot takes the die past a line of attack">Next shot</button></div></figure>
-<div><span class="eyebrow">Combat</span><h2>Where will you land?</h2>
-<p>Pull back to aim. Let go to move and attack. A hard hit can send one enemy crashing into the next.</p>
-</div></section>
-<section class="chapter reverse armory" id="build">
-<div><span class="eyebrow">Equipment</span><h2>Build your die</h2>
-<p>Each face holds a rune. Match two, four or six runes from a set to unlock its bonuses.</p>
-<div class="controls" role="group" aria-label="Compare complete sets">
-<button type="button" aria-pressed="true" data-set="hellfire" data-clip="hellfire.mp4" data-imgref="runes" data-info="If the die stops on a six and enemies remain, a meteor targets one of them.">Hellfire</button>
-<button type="button" aria-pressed="false" data-set="tempest" data-clip="tempest.mp4" data-imgref="tempest" data-info="Bounce off a wall and lightning strikes the nearest enemy in range.">Tempest</button></div>
-<p id="bonus" aria-live="polite"><b>Hellfire · 6/6</b> If the die stops on a six and enemies remain, a meteor targets one of them.</p>
-</div>
-<figure>
-<video id="gear" class="preview" muted playsinline loop preload="none" controls src="hellfire.mp4" poster="images/runes.jpg" aria-label="Equipping and fighting with the Hellfire set"></video>
-<figcaption><a id="gearView" href="images/runes.jpg" data-title="Hellfire, all six runes equipped">Inspect the full set</a></figcaption>
-</figure>
+
+<header class="room linden hero" id="top">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_1_big.webp"><img src="art/gate_1.webp" width="2400" height="392" alt=""></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <h1 class="brass" style="--mask:url(art/title_diceblo_mask.webp)"><img src="art/title_diceblo.webp" width="1900" height="406" alt="Diceblo" fetchpriority="high"><span class="glint" aria-hidden="true"></span></h1>
+    <div class="say">
+      <p class="lead">You are the <span class="stop" data-face="6" data-skin="wood"><span class="word">die.</span></span><span class="hint live" aria-live="polite">Go on. Pull it back and let go.</span></p>
+      <p>Diceblo is a dungeon crawler whose hero is <span class="one">six-sided</span>, <span class="one">waist-high</span> and extremely heavy. Pull yourself back, let go, and go through whatever is standing there.</p>
+      <div class="ways">
+        <a class="porthole" href="Diceblo-Gameplay.mp4" data-trailer>
+          <span class="glass"><video muted loop playsinline preload="none" poster="media/porthole.webp" data-src="media/porthole.mp4" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L20 12z"/></svg></span>
+          <span><b>Watch the trailer</b><small>1 min 22 s</small></span>
+        </a>
+        <p class="get">Or play it now, on <br><a href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Windows-x64.zip">Windows</a> <small>475 MB</small> or <a href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Android.apk">Android</a> <small>355 MB</small></p>
+      </div>
+      <p class="facts">Made in Unity 6 by OROOM, two people in Seoul. <span class="one">PC and mobile, February 2028.</span> <a href="#press">Press kit</a></p>
+    </div>
+    <div class="pack" data-kind="imp" data-n="11" data-small="6"></div>
+  </div>
+</header>
+
+<section class="room linden" id="one">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_7_big.webp"><img src="art/gate_7.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack" data-kind="spitter" data-n="5" data-small="3"></div>
+    <h2 class="brass" id="t1" style="--w:596;--mask:url(art/title_one_mask.webp)"><img src="art/title_one.webp" width="596" height="511" alt="One die" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:71.5;--l:76" data-face="1" data-skin="wood"></i></h2>
+    <figure class="slab" data-n="1">
+      <video muted loop playsinline preload="none" poster="media/face_1.webp" data-src="media/face_1.mp4" aria-hidden="true" tabindex="-1"></video>
+      <img src="art/slab_1.webp" width="1440" height="1440" alt="A wooden die showing one. Through the pip: a die showing one bounces off an armored brute, then a die showing six sends the brute and its imps flying." loading="lazy">
+    </figure>
+    <div class="text">
+      <p>Kyle was a gambler’s apprentice until he threw his die at a lock. The lock broke, the prisoners walked out, and a nun called him a saint.</p>
+      <p>He does the throwing. You do the landing.</p>
+      <p>The number on top is how hard you hit. On a six you go straight through the room. On a one you tap somebody on the knee.</p>
+      <blockquote>“Holy? Me? I’m just a guy who used to follow a gambler around and roll dice.”</blockquote>
+    </div>
+  </div>
 </section>
-<section class="chapter">
-<figure><a href="images/teaching.jpg"><img loading="lazy" src="images/teaching.jpg" width="1920" height="1080" alt="Shakuni gives Kyle his first lesson in the sewers"></a></figure>
-<div><span class="eyebrow">The story</span><h2>An accidental saint</h2><p>Kyle uses his teacher’s wooden die to break the lock on a crypt gate and free the prisoners inside. Sister Clara calls him a saint. By the time he reaches Northgate, the story has beaten him there.</p></div>
+
+<section class="room north flip" id="two">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_2_big.webp"><img src="art/gate_2.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack" data-kind="imp" data-n="9" data-small="5"></div>
+    <h2 class="brass" id="t2" style="--w:957;--mask:url(art/title_two_mask.webp)"><img src="art/title_two.webp" width="957" height="512" alt="Two moves" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:68.4;--l:24" data-face="2" data-skin="bone"></i></h2>
+    <figure class="slab" data-n="2">
+      <video muted loop playsinline preload="none" poster="media/face_2.webp" data-src="media/face_2.mp4" aria-hidden="true" tabindex="-1"></video>
+      <img src="art/slab_2.webp" width="1440" height="1440" alt="A bone die showing two. In the first pip the die is pulled back like a slingshot. In the second it lands in a crowd of imps." loading="lazy">
+    </figure>
+    <div class="text">
+      <p class="big"><span data-pip="1">Pull.</span> <span data-pip="2">Let go.</span></p>
+      <p>Those are the controls, with a mouse, a thumb, a keyboard or a gamepad. There’s no skill bar and no mana.</p>
+      <p>What you kill, you go through. What you can’t, you bounce off. When you stop, a new number comes up, and whatever you keep on that face goes off.</p>
+    </div>
+  </div>
 </section>
-<section id="siege"><span class="eyebrow">Act II</span><h2>The siege of Northgate</h2><p>The outer wall stops your die. Send a row of attackers over the edge.</p>
-<div class="gallery">
-<figure><a href="images/legion.jpg"><img src="images/legion.jpg" alt="Soldiers flank a battering ram outside Northgate." width="1920" height="1080" loading="lazy"></a><figcaption>The march on Northgate</figcaption></figure>
-<figure><a href="images/breach.jpg"><img src="images/breach.jpg" alt="A siege tower lowers its bridge onto the wall." width="1920" height="1080" loading="lazy"></a><figcaption>Assault bridge</figcaption></figure>
-<figure><a href="images/chains.jpg"><img src="images/chains.jpg" alt="The ram swings toward the doors of Northgate." width="1920" height="1080" loading="lazy"></a><figcaption>The battering ram</figcaption></figure>
-<figure><a href="images/volley.jpg"><img src="images/volley.jpg" alt="The die cuts through a wave of enemies on the parapet." width="1920" height="1080" loading="lazy"></a><figcaption>Hold the Wall</figcaption></figure>
-<figure><a href="images/duel.jpg"><img src="images/duel.jpg" alt="The Act II boss fights on the ice at Mirrorfrost Abbey." width="1920" height="1080" loading="lazy"></a><figcaption>Isolde, the Mirror Saint</figcaption></figure>
-</div></section>
-<section class="mobile" id="touch"><figure><video class="preview" muted playsinline loop preload="none" controls src="touch.mp4" poster="images/touch.jpg" aria-label="Touch aiming in portrait and landscape, simulated in Unity"></video>
-<figcaption><a href="images/phone-aim.jpg" data-title="Portrait touchscreen aiming in the Unity Editor">Portrait aiming</a><a href="images/phone-kit.jpg" data-title="Portrait inventory in the Unity Editor">Portrait inventory</a></figcaption></figure>
-<div><span class="eyebrow">PC and mobile</span><h2>From mouse to touch</h2><p>Aim with a mouse, keyboard, gamepad or touchscreen.</p><p>We’re targeting a simultaneous release in <b>February 2028</b>, with English and Korean text.</p><small>Touch input simulated in the Unity Editor.</small></div></section>
-<section id="press"><div><span class="eyebrow">Press materials</span><h2>About OROOM</h2><p>We’re a two-person indie studio in Seoul, South Korea. We’re making Diceblo in Unity 6.</p></div>
-<div class="downloads"><a href="Diceblo-Press-Kit.zip" download>Download the press kit <span>ZIP, 41.4 MB</span></a><a href="Diceblo-Fact-Sheet.pdf">View the fact sheet <span>PDF, 1 page</span></a><a href="Diceblo-Gameplay.mp4" download>Download gameplay <span>MP4, 61.9 MB</span></a>
-<small>Captured in Unity Play Mode with test saves, preset gear and scripted inputs.</small></div></section>
-<footer><span>Diceblo is a working title and may change before release.</span><span>Typeface by Jeonju City, Jeonju Wanpanbon Gak</span><a href="#top">Back to top ↑</a></footer>
+
+<section class="room mint" id="three">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_3_big.webp"><img src="art/gate_3.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack" data-kind="bloat" data-n="6" data-small="4"></div>
+    <h2 class="brass" id="t3" style="--w:887;--mask:url(art/title_three_mask.webp)"><img src="art/title_three.webp" width="887" height="507" alt="Three flicks" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:91.2;--l:24" data-face="3" data-skin="iron"></i></h2>
+    <p class="try live">You can try it on this page. The die doesn’t have to stop before you grab it.</p>
+    <figure class="slab" data-n="3">
+      <video muted loop playsinline preload="none" poster="media/face_3.webp" data-src="media/face_3.mp4" aria-hidden="true" tabindex="-1"></video>
+      <img src="art/slab_3.webp" width="1440" height="1440" alt="An ironstone die showing three. Three pips, three shots in a row, each one changing direction before the die has stopped." loading="lazy">
+    </figure>
+    <div class="text">
+      <p class="big">Still rolling? Flick it again.</p>
+      <p>Hit somebody and you get another flick, up to three in all. Go off the wall, through the pack, and back for the one who ran.</p>
+    </div>
+  </div>
+</section>
+
+<section class="room field flip" id="four">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_4_big.webp"><img src="art/gate_4.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack army" data-kind="legion" data-n="168" data-small="60"></div>
+    <h2 class="brass" id="t4" style="--w:1160;--mask:url(art/title_four_mask.webp)"><img src="art/title_four.webp" width="1160" height="512" alt="Four rounds" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:61.7;--l:24" data-face="4" data-skin="obsidian"></i></h2>
+    <figure class="slab" data-n="4">
+      <video muted loop playsinline preload="none" poster="media/face_4.webp" data-src="media/face_4.mp4" aria-hidden="true" tabindex="-1"></video>
+      <img src="art/slab_4.webp" width="1440" height="1440" alt="An obsidian die showing four. Its pips show the siege of Northgate: the wall, the battering ram, the jump and the snowfield." loading="lazy">
+    </figure>
+    <div class="text">
+      <p>In Act II the game goes outdoors. An army of 6,944 is walking up to the north gate, and the gate has you.</p>
+      <ol class="rounds">
+        <li data-pip="1">Hold the wall.</li>
+        <li data-pip="2">Lose the gate anyway.</li>
+        <li data-pip="3">Jump.</li>
+        <li data-pip="4">Take the field.</li>
+      </ol>
+      <blockquote>“Why pick them off one at a time when they’re all right down there? I’m going in.”</blockquote>
+    </div>
+    <figure class="screen">
+      <div><video muted loop playsinline preload="none" poster="media/screen.webp" data-src="media/screen.mp4" aria-hidden="true" tabindex="-1"></video></div>
+      <figcaption>The whole screen, at the speed it happens.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="room marsh" id="five">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_5_big.webp"><img src="art/gate_5.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack" data-kind="brute" data-n="1" data-small="1"></div>
+    <h2 class="brass" id="t5" style="--w:693;--mask:url(art/title_five_mask.webp)"><img src="art/title_five.webp" width="693" height="509" alt="Five acts" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:78.9;--l:24" data-face="5" data-skin="obsidian"></i></h2>
+    <figure class="slab" data-n="5">
+      <video muted loop playsinline preload="none" poster="media/face_5.webp" data-src="media/face_5.mp4" aria-hidden="true" tabindex="-1"></video>
+      <img src="art/slab_5.webp" width="1440" height="1440" alt="An obsidian die showing five. Each pip shows the town of one act from above, then the boss at the end of that act." loading="lazy">
+    </figure>
+    <div class="text">
+      <p>Each act has a town to roll around in, a dungeon to go through, and somebody at the end of it who won’t move.</p>
+      <ol class="acts">
+        <li data-pip="1"><b>Linden</b> Malkor, Fallen Bishop</li>
+        <li data-pip="2"><b>Northgate</b> Isolde, the Mirror Saint</li>
+        <li data-pip="3"><b>The Golden Mint</b> Gregor, the Golden Taxman</li>
+        <li data-pip="4"><b>The Marsh Keep</b> Balak, the Iron Lord</li>
+        <li data-pip="5"><b>The Great Rift</b> Belial, Dealer of the Abyss</li>
+      </ol>
+      <blockquote>“First one over the edge loses.”<br>“Deal. You go first.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="room rift flip" id="six">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_6_big.webp"><img src="art/gate_6.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack" data-kind="spitter" data-n="9" data-small="5"></div>
+    <h2 class="brass" id="t6" style="--w:795;--mask:url(art/title_six_mask.webp)"><img src="art/title_six.webp" width="795" height="513" alt="Six faces" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:50.4;--l:24" data-face="6" data-skin="hellfire" data-pips="#ff9a63 #9db8ff #9fe3f0 #b9d85f #cf9bff #ffe29a"></i></h2>
+    <figure class="slab" data-n="6">
+      <video muted loop playsinline preload="none" poster="media/face_6.webp" data-src="media/face_6.mp4" aria-hidden="true" tabindex="-1"></video>
+      <img src="art/slab_6.webp" width="1440" height="1440" alt="A die in the full Hellfire set, showing six. Each pip shows one element going off: fire, storm, frost, venom, void and holy." loading="lazy">
+    </figure>
+    <div class="text">
+      <p>Your equipment slots are your own six sides. Set a rune in a face and it goes off whenever that number comes up.</p>
+      <ul class="runes">
+        <li data-pip="1"><b>Fire</b> blows up</li>
+        <li data-pip="2"><b>Storm</b> jumps from demon to demon</li>
+        <li data-pip="3"><b>Frost</b> freezes a ring around you</li>
+        <li data-pip="4"><b>Venom</b> leaves a trail</li>
+        <li data-pip="5"><b>Void</b> drags the room in</li>
+        <li data-pip="6"><b>Holy</b> keeps you standing</li>
+      </ul>
+      <p>Wear a full set and the odds get strange. With Hellfire, stopping on a six calls down a meteor. With Tempest, every wall you bounce off throws lightning. With Gambler, a one hits as hard as a six.</p>
+      <p>You start out as a block of wood. After that it’s cracked bone, then ironstone, then obsidian and gold.<span class="live"> Yours has been changing on the way down.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="room linden last" id="play">
+  <div class="gate" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_7_big.webp"><img src="art/gate_7.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="pack" data-kind="imp" data-n="12" data-small="6"></div>
+    <h2 class="brass" id="t7" style="--w:1039;--mask:url(art/title_throw_mask.webp)"><img src="art/title_throw.webp" width="1039" height="511" alt="Your throw" loading="lazy"><span class="glint" aria-hidden="true"></span><i class="stop" style="--e:72.3;--l:26" data-face="6" data-skin="hellfire"></i></h2>
+    <p class="tally"></p>
+    <div class="plates">
+      <a class="plate" href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Windows-x64.zip">
+        <b>Windows</b><span>64-bit. ZIP, 475 MB</span>
+        <small>Unzip all of it, open the Diceblo folder and run Diceblo.exe.</small>
+      </a>
+      <a class="plate" href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Android.apk">
+        <b>Android</b><span>8.0 or later, ARM. APK, 355 MB</span>
+        <small>Open it from Downloads and choose Install.</small>
+      </a>
+    </div>
+    <div class="notes">
+      <div>
+        <p>This is a preview build from December 2026. It starts at the prologue, where you get one flick at a time, and it isn’t finished.</p>
+        <p>The Windows program isn’t code-signed yet. If Windows stops it, choose More info, then Run anyway. If Android asks, allow installs from your browser.</p>
+        <p>If it opens in Korean, choose <span lang="ko">설정</span> (Settings) on the title screen, then <span lang="ko">언어</span> (Language), then English. New Game uses the first empty save slot. Click or tap to move the conversation along. After the prologue you are in town. Roll into the altar at the top to open the map, then choose Act I to go down.</p>
+      </div>
+      <ul class="more" id="press">
+        <li><a href="Diceblo-Gameplay.mp4" data-trailer>Trailer</a> <span>1 min 22 s</span></li>
+        <li><a href="Diceblo-Press-Kit.zip">Press kit</a> <span data-size="press">ZIP, 28 MB</span></li>
+        <li><a href="Diceblo-Fact-Sheet.pdf">Fact sheet</a> <span>PDF, one page</span></li>
+      </ul>
+    </div>
+    <p class="out"><img src="art/title_date.webp" width="1332" height="511" alt="February 2028" loading="lazy"> <span>on PC <br>and mobile</span></p>
+    <footer>
+      <p>Diceblo is made by OROOM, two people in Seoul, South Korea. It’s a single-player game built in Unity 6, planned for PC and mobile together in February 2028, in English and Korean. Diceblo is a working title and may change before release.</p>
+      <p>The trailer, the clips and the demons were captured from the development build in Unity, with test saves, preset gear and staged cameras. The brass letters, the slabs and the die you can throw were made for this page. Typeface by Jeonju City: Jeonju Wanpanbon Gak.</p>
+    </footer>
+  </div>
+  <div class="gate end" aria-hidden="true"><picture><source media="(min-width: 1700px), (min-width: 861px) and (min-resolution: 1.5dppx)" srcset="art/gate_7_big.webp"><img src="art/gate_7.webp" width="2400" height="392" alt="" loading="lazy"></picture><i></i><i></i><i></i><i></i></div>
+</section>
+
 </main>
-<dialog id="theater" aria-label="Diceblo gameplay">
-<button class="close" type="button" aria-label="Close video">×</button>
-<video id="trailer" src="Diceblo-Gameplay.mp4" poster="images/volley.jpg" preload="none" controls playsinline aria-label="Diceblo gameplay"></video>
+
+<div class="air" aria-hidden="true"><canvas id="table"></canvas></div>
+
+<dialog id="trailer" aria-label="Diceblo trailer">
+  <video controls playsinline preload="none" data-poster="media/trailer.jpg">
+    <source src="Diceblo-Gameplay-720p.mp4" type="video/mp4" media="(max-width: 900px)">
+    <source src="Diceblo-Gameplay.mp4" type="video/mp4">
+  </video>
+  <form method="dialog"><p>Play it on <a href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Windows-x64.zip">Windows</a> or <a href="https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Android.apk">Android</a>.</p><button>Close</button></form>
 </dialog>
-<dialog id="lightbox" aria-label="Screenshots">
-<div class="dialog-line"><span id="caption" aria-live="polite"></span><button class="close" aria-label="Close screenshot">×</button></div>
-<img alt="" id="full">
-<div class="pager"><button aria-label="Previous screenshot" id="prev">← Previous</button><span id="position"></span><button aria-label="Next screenshot" id="next">Next →</button></div>
-</dialog>
-</body></html>
+
+<script src="js/table.js?v=6" defer></script>
+<script src="js/page.js?v=6" defer></script>
+</body>
+</html>
