@@ -543,7 +543,7 @@ function start(o) {
     if (sheets[name]) return;
     const it = sheets[name] = { kind: KINDS[name], images: null, tex: null };
     fetchPicture(`mobs/${it.kind.sheet || name}.webp`).then(im => {      // a pack without a picture stays at home
-      if (dead) return; it.images = [im]; upload(it); wake();
+      if (dead) return; it.images = [im]; upload(it); late(name); wake();
     }, () => { packs = packs.filter(p => p.name !== name); });
   }
   const wearing = name => skins[name] && skins[name].tex;
@@ -1385,7 +1385,7 @@ function start(o) {
     }
     near = [];
     packs.forEach(p => {
-      if (!p.box) return;
+      if (!p.box || !(sheets[p.name] && sheets[p.name].tex)) return;
       const m = edge * 2.2 + air * vh, seen = p.box.b + m > sy && p.box.t - m < sy + vh;
       // two stops on and behind the reader's back they stand there again
       if (!seen && goal >= 0 && Math.abs(goal - p.stop) >= 2) p.mobs.forEach(m => {
@@ -1442,13 +1442,18 @@ function start(o) {
     const up = p ? p.mobs.filter(m => m.state !== 2).length : 0;
     if (!p || up > (own ? 0 : p.mobs.length * .6)) { quiet = 0; return false; }
     if ((quiet += dt) < (own ? 1.5 : 1)) return true;
-    const g = gates[goal] || { x: (p.box.l + p.box.r) / 2, b: p.box.t }; let i = 0; quiet = 0;
+    quiet = 0; enter(p); return true;
+  }
+  function late(name) {      // their picture took its time: whoever should have been standing there comes in now
+    if (clock > .6) packs.forEach(p => { if (p.name === name && p.stop === goal && p.box && p.mobs.length < 40 && p.box.b > sy && p.box.t < sy + vh) enter(p, true); });
+  }
+  function enter(p, all) {      // through the gate, one after the other
+    const g = gates[p.stop] || { x: (p.box.l + p.box.r) / 2, b: p.box.t }; let i = 0;
     p.mobs.forEach(m => {
-      if (m.state !== 2) return;
+      if (!all && m.state !== 2) return;
       Object.assign(m, { state: 3, wait: i++ * .08, x: g.x + rnd(-.8, .8) * edge, y: g.b - .5 * edge, z: 0, rot: 0, hp: m.k.hp, fl: 0, fuse: 0, view: 0, flash: 0, going: true });
       if (still) Object.assign(m, { wait: 0, x: m.hx, y: m.hy, going: false });
     });
-    return true;
   }
   function go(k) {
     survey();      // something may have moved without a word
