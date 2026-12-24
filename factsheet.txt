@@ -2,60 +2,39 @@ DICEBLO (working title)
 
 You are the die.
 
-Diceblo is a dungeon crawler whose hero is six-sided, waist-high and extremely heavy. Pull yourself back, let go, and go through whatever is standing there.
+Diceblo is a dungeon crawler about being thrown at demons. Pull yourself back, let go, and flatten whatever is standing there.
 
-Developer    OROOM, two people in Seoul, South Korea. Self-funded.
+Developer    OROOM, two people in Seoul
 Genre        Single-player action RPG
-For          People who love trick shots, and hack-and-slash fans who like clearing a room and going through its pockets
-Platforms    PC and mobile, released together
+Platforms    PC and mobile
 Release      Planned for February 2028
 Languages    English and Korean
-Controls     Mouse, touch, keyboard, gamepad
-Engine       Unity 6, Universal Render Pipeline
-Status       In development. The preview build is version 0.3.9, December 24, 2026.
+Engine       Unity
+Contact      yjjh0514@gmail.com
 
 HOW IT PLAYS
 
-One die. The number on top when you let go is how hard you hit. On a six you go straight through the room. On a one you tap somebody on the knee. A hard hit knocks the first demon into the next one.
+One die. The number on top is how hard you hit. On a six you go straight through the room. On a one you tap somebody on the knee.
 
-Two moves. Pull, and let go. It is the same with a mouse, a thumb, a keyboard or a gamepad. There is no skill bar and no mana. What you kill, you go through. What you cannot, you bounce off.
+Two moves. Pull, and let go. There's no skill bar and no mana. You go through anything you kill and bounce off the rest.
 
-Three flicks. Hit somebody while the die is still rolling and you can flick it again, up to three in all, off the walls and back through the pack.
+Three flicks. Hit somebody while the die is still rolling and you get another go. Off the wall, through the pack, and back for the one who ran.
 
-Four rounds. In Act II the game goes outdoors. An army of 6,944 walks up to the north gate. Hold the wall, lose the gate, jump, take the field.
+Four rounds. In the second act the fight goes outdoors. There's an army walking up to the north gate. Hold the wall, lose the gate anyway, jump, take the field.
 
-Five acts. Linden (Malkor, Fallen Bishop), Northgate (Isolde, the Mirror Saint), the Golden Mint (Gregor, the Golden Taxman), the Marsh Keep (Balak, the Iron Lord) and the Great Rift (Belial, Dealer of the Abyss). Each has a town, a dungeon and somebody at the end of it who will not move.
+Five acts. Each starts in a town and ends with somebody who won't move.
 
-Six faces. Your equipment slots are your own six sides. Set a rune in a face and it goes off when that number comes up. Fire blows up. Storm jumps from one demon to the next. Frost freezes a ring around you. Venom leaves a trail. Void drags the room in. Holy keeps you standing.
-
-SETS
-
-Bonuses open at two, four and six matching runes. Three of the sets, with all six:
-
-Hellfire     If the die stops on a six and anybody is left, a meteor comes down on one of them.
-Tempest      Every wall you bounce off strikes the nearest enemy in range with lightning.
-Gambler      A one hits as hard as a six.
-
-A run can go on through several acts. Runes stay with you between runs. Boons, picked along the way, last until the run ends.
+Six faces. They are your equipment slots. Set a fire rune in a face and it goes off whenever that number comes up.
 
 STORY
 
-Kyle was a gambler's apprentice until he threw his die at a lock. The lock broke, the prisoners walked out, and a nun called him a saint. By the time he gets to Northgate the soldiers there have heard of him. He does the throwing. You do the landing.
+Kyle used to follow a gambler around and roll dice. Then he threw his die at a lock. The lock broke, the prisoners walked out, and a nun called him a saint. You are the die.
 
 LINKS
 
 Page         https://danpoong.net/diceblo/
-Trailer      https://danpoong.net/diceblo/Diceblo-Gameplay.mp4  (1 min 22 s, 1920 x 1080, 60 fps)
+Trailer      https://danpoong.net/diceblo/Diceblo-Gameplay.mp4
 Windows      https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Windows-x64.zip
 Android      https://github.com/danpoong/diceblo/releases/download/preview-v0.3.5/Diceblo-0.3.5-Android.apk
 
-The downloads keep their original file names (0.3.5) so that links already shared still work. The game inside is 0.3.9.
-
-ABOUT THE PICTURES AND THE TRAILER
-
-Captured by OROOM on December 24, 2026 from the development build in Unity, in English, with test saves, preset gear and staged cameras. The upright pictures were taken in a phone-shaped window on a PC and say nothing about how fast the game runs on a phone.
-
-Credit       OROOM
-Typeface     Jeonju Wanpanbon Gak, by Jeonju City
-
-Diceblo is a working title and may change before release.
+The trailer and the pictures come from the game. We moved the camera and loaded the dice. The typeface is Jeonju Wanpanbon Gak, by Jeonju City.

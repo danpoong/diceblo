@@ -8,7 +8,7 @@
 @font-face { font-family: Wait; font-weight: 700; src: local("Georgia Bold"), local("Georgia"); size-adjust: 84.2%; }
 
 :root {
-  --bone: #ece3cf; --dim: #b9ad97; --brass: #e2b566; --ember: #ff9a4d; --dark: #07060a;
+  --bone: #ece3cf; --dim: #c6bba7; --brass: #e2b566; --ember: #ff9a4d; --dark: #07060a;
   --wide: min(76rem, 100vw - 2 * var(--gut)); --gut: clamp(1.25rem, 4vw, 4rem);
   --gw: max(150rem, 100vw);                    /* width of a wall; everything about a gate is a part of it */
   --die: clamp(62px, 6.4vw, 6.125rem); --cast: .0275rem;   /* the die, and the letters: their size on the page for each px of their picture */
@@ -26,11 +26,11 @@ a:hover { color: #fff3d6; text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--ember); outline-offset: 5px; border-radius: 4px; }
 p, li, blockquote, small { text-wrap: pretty; }
 p + p { margin-top: .85em; }
-.say > p:not(.lead), .ways, .text, .try, figcaption, .tally, .plates, .notes, .hint, footer { position: relative; z-index: 6; }   /* shadows and cracks fall behind the words */
+.say > p:not(.lead), .ways, .text, .try, .tally, .plates, .notes, .hint, footer { position: relative; z-index: 6; }   /* shadows and cracks fall behind the words */
 .ways, .facts { z-index: 8 !important; pointer-events: none; } .ways a, .facts a { pointer-events: auto; }      /* the die may come to lie on a link: the link still answers, and beside it the die */
 [hidden] { display: none !important; }
 .one { white-space: nowrap; }
-html:not(.js) .live, .flat .live, html:not(.js) .tally, .flat .tally { display: none; }      /* what is said about the die on this page, when there is none */
+html:not(.js) .live, .flat .live, html:not(.js) .tally, .flat .tally, html:not(.js) .pack, .flat .pack { display: none; }      /* what is said about the die on this page, when there is none */
 .js:not(.table, .flat) .live { visibility: hidden; }      /* its place is kept until that is known */
 
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 20; padding: .5rem 1rem; background: var(--bone); color: #15120e; text-shadow: none; }
@@ -104,28 +104,20 @@ html:not(.js) .live, .flat .live, html:not(.js) .tally, .flat .tally { display: 
 .slab .ring { inset: auto; border-radius: 50%; box-shadow: 0 0 0 3px #ffdc92, inset 0 0 1.2rem rgba(255, 190, 90, .35); opacity: 0; transition: opacity .18s; pointer-events: none; }
 .slab .ring.on { opacity: 1; }
 
-.text { padding-top: 1.5rem; max-width: 29rem; }
+.text { padding-top: 1.5rem; max-width: 30rem; font-size: 1.4375rem; }
 .try { grid-area: try; margin-top: 1.4rem; max-width: 24rem; color: #ffd992; }
 .screen { --u: .036rem; width: min(100%, 68rem); transition: filter 1.1s ease-out; }      /* the molding of a slab around the whole screen; --u is the size of one px of its picture */
 .screen div { position: relative; aspect-ratio: 16 / 9; }
 .screen div::after { content: ""; position: absolute; inset: calc(var(--u) * -66); border: calc(var(--u) * 320) solid transparent; border-image: url(art/frame.webp) 320 / calc(var(--u) * 320) / calc(var(--u) * 101) round; pointer-events: none; }
 .screen video { width: 100%; height: 100%; object-fit: cover; }
-figcaption { position: relative; margin-top: calc(var(--u) * 66 + 1.3rem); text-align: center; color: #d0c5ae; }
 .flip .text { justify-self: start; }
 .text .big { font-size: 1.95rem; line-height: 1.2; font-weight: 700; }
 #two .big { font-size: 3.1rem; line-height: 1; }
-blockquote { margin: 1.4em 0 0; color: var(--brass); font-size: 1.1875rem; line-height: 1.45; }
+blockquote { margin: 1.4em 0 0; color: #efc67f; font-size: 1.1875rem; line-height: 1.45; }
 [data-pip] { transition: color .18s; }
 .text [data-pip]:hover, .text [data-pip].on { color: #ffd68a; }
 ol, ul { list-style: none; padding: 0; }
 .rounds { margin-top: 1.1rem; font-size: 1.625rem; font-weight: 700; line-height: 1.32; }
-.acts, .runes { margin: 1.1rem 0; }
-.acts li { padding: .3rem 0; line-height: 1.3; }
-.acts b { display: block; font-size: 1.5rem; }
-.runes li { line-height: 1.62; }
-.runes b { display: inline-block; min-width: 5.2rem; font-size: 1.4rem; }
-.runes li:nth-child(1) b { color: #ff9a63; } .runes li:nth-child(2) b { color: #9db8ff; } .runes li:nth-child(3) b { color: #9fe3f0; }
-.runes li:nth-child(4) b { color: #b9d85f; } .runes li:nth-child(5) b { color: #cf9bff; } .runes li:nth-child(6) b { color: #ffe29a; }
 
 .pack { position: absolute; left: 26%; right: 26%; top: -9.5rem; height: 9rem; pointer-events: none; transform: translateX(var(--shift)); }
 #one { --k: .217; } #two { --k: -.237; } #three { --k: .296; } #five { --k: .197; } #six { --k: -.276; }
@@ -134,9 +126,9 @@ ol, ul { list-style: none; padding: 0; }
   #three > .in { grid-template: "slab name" auto "slab text" auto "slab try" 1fr / minmax(0, 1.22fr) minmax(0, 1fr); }
   #four > .in { grid-template: "name name name" auto "says says says" auto "one slab two" 23rem "three slab four" 23rem "quote quote quote" auto "film film film" auto / minmax(0, 1fr) min(46rem, 58%) minmax(0, 1fr); column-gap: 2rem; }
   #four .screen { grid-area: film; justify-self: center; margin-top: 6rem; }
-  #four .text, #four .rounds { display: contents; }
+  #four .text, #four .rounds { display: contents; } #four p, #four li, #four blockquote { position: relative; z-index: 6; }
   #four .brass { justify-self: center; margin-left: 0; }
-  #four p { grid-area: says; justify-self: center; margin: 1.3rem 0 2.6rem; max-width: 34rem; text-align: center; text-wrap: balance; }
+  #four p { grid-area: says; justify-self: center; margin: 1.3rem 0 2.6rem; max-width: 42rem; text-align: center; text-wrap: balance; }
   #four .slab { align-self: center; }
   #four li { align-self: center; font-size: 2.1rem; line-height: 1.12; text-wrap: balance; }
   #four li:nth-child(1) { grid-area: one; text-align: right; padding-top: 3.6rem; } #four li:nth-child(2) { grid-area: two; padding-top: 3.6rem; }
@@ -147,7 +139,7 @@ ol, ul { list-style: none; padding: 0; }
 
 /* ------------------------------------------------ the first room */
 
-.hero { --gw: max(105rem, 100vw); --head: clamp(11rem, 25vh, 15rem); --sill: calc(var(--head) + .5rem); --tw: min(var(--wide), 73rem, 112vh); padding: 0 0 21rem; }
+.hero { --gw: max(105rem, 100vw); --head: clamp(10rem, 50vh - 14.06rem, 15rem); --sill: calc(var(--head) + .5rem); --tw: min(var(--wide), 73rem, 112vh); padding: 0 0 21rem; }
 .hero > .gate { top: calc(var(--head) + .5rem - var(--gw) * .16334); }
 .hero .in { min-height: max(100svh, 40rem); padding-top: var(--head); }
 .hero .brass { width: var(--tw); margin-left: calc(var(--tw) * -.0195); }
@@ -155,7 +147,7 @@ ol, ul { list-style: none; padding: 0; }
 .lead { position: relative; display: flex; align-items: center; font-size: clamp(2.5rem, 5.1vw, 4.4rem); line-height: 1; font-weight: 700; white-space: nowrap; min-height: var(--die); }
 .lead .stop { position: relative; left: 0; top: 0; flex: none; margin-left: .32em; display: flex; align-items: center; }
 .table .lead .word { color: transparent; text-shadow: none; }      /* the die lies on it; it can still be read out and copied */
-.lead + p { margin-top: clamp(1.2rem, 2.9vh, 2.2rem); max-width: 29rem; }
+.lead + p { margin-top: clamp(1.2rem, 2.9vh, 2.2rem); max-width: 31rem; font-size: 1.4375rem; }
 .hero .pack { left: 56%; right: 0; top: auto; bottom: 7%; height: min(21rem, 44%); }
 .hint { flex: none; width: 9.4em; margin: 0 0 1.1rem 2.3rem; white-space: normal; text-wrap: balance; color: #ffd992; font-size: 1.375rem; font-weight: 400; line-height: 1.25; }
 .js .hero:not(.lit) .hint { opacity: 0; } .hero.lit .hint { transition: opacity .6s .5s; }      /* once the die is down */
@@ -163,16 +155,14 @@ ol, ul { list-style: none; padding: 0; }
 .ways { display: flex; align-items: center; gap: 1rem 2.6rem; margin-top: clamp(1rem, 2vh, 1.8rem); width: max-content; max-width: calc(100vw - 2 * var(--gut)); }
 .porthole { flex: none; display: flex; align-items: center; gap: 1.1rem; text-decoration: none; white-space: nowrap; }
 .porthole b { display: block; font-size: 1.75rem; line-height: 1.1; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: .18em; }
-.porthole small, .more span { color: #d0c5ae; font-size: 1.0625rem; }
 .glass { position: relative; flex: none; width: clamp(5.6rem, 8.2vw, 7.6rem); aspect-ratio: 1; border-radius: 50%; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
 .glass::before { content: ""; position: absolute; inset: -15.18%; background: url(art/rim.webp) 0 0 / 100% 100%; z-index: 1; }
 .glass video { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .glass svg { position: absolute; inset: 0; margin: auto; width: 42%; fill: #fff4dc; filter: drop-shadow(0 2px 5px #000); z-index: 2; }
 .porthole:hover .glass { transform: scale(1.06); }
 .get { white-space: nowrap; line-height: 1.35; }
-.get small { color: #d0c5ae; font-size: 1.0625rem; margin-right: .15em; }
-.facts { margin-top: clamp(.7rem, 1.7vh, 1.5rem); width: max-content; max-width: calc(100vw - 2 * var(--gut)); color: var(--dim); font-size: 1.0625rem; line-height: 1.4; } .facts a { margin-left: .5em; }
-.get a, .more a { display: inline-block; padding: .5rem .2rem; margin: -.5rem -.2rem; }
+.facts { margin-top: clamp(.7rem, 1.7vh, 1.5rem); width: max-content; max-width: calc(100vw - 2 * var(--gut)); color: var(--dim); font-size: 1.0625rem; line-height: 1.4; } .facts span { white-space: nowrap; } .facts a { display: inline-block; padding: .7rem .4rem; margin: -.7rem 0 -.7rem calc(.5em - .4rem); }
+.get a, .more a { display: inline-block; padding: .5rem .2rem; margin: -.5rem -.2rem; } .more a { padding-block: .3rem; margin-block: -.3rem; }
 
 /* ------------------------------------------------ the last room */
 
@@ -184,22 +174,21 @@ ol, ul { list-style: none; padding: 0; }
 .tally { min-height: 1.5em; margin: 1.2rem auto 0; text-align: center; text-wrap: balance; color: #ffd992; font-size: 1.5rem; }
 .plates { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
 .plate {      /* a pressure plate in the floor */
-  position: relative; display: block; padding: 2.4rem 2.4rem 2.3rem; text-decoration: none; border-radius: 2px;
+  position: relative; display: block; padding: 3rem 2.8rem 2.7rem; text-decoration: none; border-radius: 2px;
   background: linear-gradient(rgba(6, 5, 9, .24), rgba(6, 5, 9, .4)), url(art/floor_linden.webp) -7rem -2.5rem / 64.88rem;
   box-shadow: inset 0 1px 0 rgba(255, 236, 205, .3), inset 0 0 2.6rem rgba(0, 0, 0, .6), 0 0 0 4px #050408, 0 0 0 5px rgba(255, 235, 200, .14);
   transition: transform .12s, box-shadow .12s;
 }
 .plate + .plate { background-position: 0 0, -29rem -21rem; }
-.plate b { display: block; font-size: clamp(2.4rem, 4vw, 3.3rem); line-height: 1; color: #f7d38b; text-shadow: 0 2px 0 #3c2712, 0 4px 8px #000; }
-.plate span { display: block; margin: .8rem 0 .5rem; font-size: 1.375rem; }
-.plate small { display: block; color: #ece2cd; font-size: 1.125rem; line-height: 1.4; }
+.plate b { display: block; font-size: clamp(2.8rem, 5.2vw, 4.6rem); line-height: 1; color: #f7d38b; text-shadow: 0 2px 0 #3c2712, 0 4px 8px #000; }
+.plate small { display: block; margin-top: .9rem; color: #ece2cd; font-size: 1.3125rem; line-height: 1.35; }
 .plate:hover { transform: translateY(3px); box-shadow: inset 0 7px 16px rgba(0, 0, 0, .75), inset 0 0 3rem rgba(255, 140, 60, .3), 0 0 0 4px #050408, 0 0 0 6px rgba(255, 154, 77, .75); }
 .plate:active { transform: translateY(5px); }
 .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
 .notes > div { max-width: 35rem; }
 .out { position: relative; width: min(100%, 1332 * var(--cast)); margin: 6.5rem auto 0; font-weight: 700; font-size: clamp(1.4rem, 5.4vw, 2.3rem); line-height: 1.08; color: #f0c878; text-shadow: 0 2px 0 #3c2712, 0 4px 9px #000; }
 .out img { width: 100%; height: auto; } .out span { position: absolute; left: 48%; bottom: 7.5%; white-space: nowrap; }      /* beside the year */
-.more li { padding: .2rem 0; font-size: 1.5rem; font-weight: 700; } .more span { font-weight: 400; margin-left: .4rem; }
+.more li { padding: .3rem 0; font-size: 1.5rem; font-weight: 700; }
 footer { margin-top: 3.5rem; color: var(--dim); font-size: 1.0625rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
 footer p { max-width: 35rem; }
 footer p + p { margin: 0; }
@@ -220,7 +209,7 @@ footer p + p { margin: 0; }
 #sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none; }
 
 dialog { border: 0; padding: 0; background: none; color: inherit; width: min(96vw, (100vh - 5.5rem) * 16 / 9); max-width: none; max-height: none; margin: auto; }
-dialog::backdrop { background: rgba(4, 3, 6, .93); }
+dialog::backdrop { background: rgba(4, 3, 6, .97); }
 dialog video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog form { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; } dialog p a { display: inline-block; padding: .5rem .2rem; margin: -.5rem -.2rem; }
@@ -233,7 +222,7 @@ dialog button { margin-top: .3rem; padding: .6rem 1rem; border: 0; background: n
 /* ------------------------------------------------ smaller rooms */
 
 @media (min-width: 861px) and (max-height: 760px) {      /* a laptop with its bars: the trailer and the downloads stay on the first screen */
-  .hero { --gw: max(80rem, 100vw); --head: 8.4rem; --tw: min(var(--wide), 96vh); } .lead + p { margin-top: 1rem; } .ways { margin-top: .9rem; }
+  .hero { --gw: max(80rem, 100vw); --head: 8.4rem; --tw: min(var(--wide), 96vh); } .lead + p { margin-top: 1rem; max-width: 29rem; font-size: 1.3125rem; } .ways { margin-top: .9rem; }
 }
 
 @media (min-width: 861px) and (max-width: 64em) { .hero .in { padding-bottom: 3.6rem; } }
@@ -259,8 +248,8 @@ dialog button { margin-top: .3rem; padding: .6rem 1rem; border: 0; background: n
   .room:not(.hero, .last) > .in, .room.flip > .in { grid-template: "name" auto "slab" auto "text" auto / minmax(0, 1fr); }
   #three > .in { grid-template: "name" auto "try" auto "slab" auto "text" auto / minmax(0, 1fr); } .try { margin-top: .9rem; }
   .slab { width: 110%; margin: 1rem -5% -2%; }
-  .screen { --u: .019rem; margin-top: 3.4rem; } figcaption { font-size: 1.0625rem; }
-  .text { padding-top: 1rem; max-width: 34rem; }
+  .screen { --u: .019rem; margin-top: 3.4rem; }
+  .text { padding-top: 1rem; max-width: 34rem; font-size: 1.25rem; }
   .pack { left: 14%; right: 14%; top: -7rem; height: 6rem; }
   #four { padding-top: 18.5rem; } .army { left: -3%; right: -3%; top: -13.6rem; height: 11rem; }
   .hero { --gw: 73.75rem; --head: 9.6rem; --tw: var(--wide); padding: 0 0 13rem; }
@@ -268,12 +257,20 @@ dialog button { margin-top: .3rem; padding: .6rem 1rem; border: 0; background: n
   .lead { font-size: clamp(2.4rem, 11.4vw, 3.6rem); }
   .hero .in { display: flex; flex-direction: column; } .hero .say { display: contents; }
   .lead { flex-wrap: wrap; margin-top: .6rem; } .hint { flex: 0 0 100%; margin: .7rem 0 0; font-size: 1.25rem; }
-  .hero .pack { order: 1; position: relative; left: 0; right: 0; bottom: 0; margin-top: .4rem; height: 8rem; } .lead + p { order: 2; margin-top: .9rem; } .ways { order: 3; }
+  .hero .pack { order: 1; position: relative; left: 0; right: 0; bottom: 0; margin-top: .4rem; height: 8rem; } .lead + p { order: 2; margin-top: .9rem; font-size: 1.25rem; } .ways { order: 3; }
   .ways { flex-wrap: wrap; } .get br { display: none; } .porthole { flex: 0 1 auto; } .get { white-space: normal; } .facts { order: 4; margin-top: 1.2rem; } .tally { min-height: 3em; font-size: 1.2rem; }
-  .last .brass { margin: 0 0 0 calc(var(--cast) * -22); }
-  .plates, .notes, footer { grid-template-columns: 1fr; }
+  .last { padding-bottom: 3.5rem; } .tally { text-align: left; } .last .brass { margin: 0 0 0 calc(var(--cast) * -22); }
+  .plates, .notes, footer { grid-template-columns: 1fr; } .out { font-size: min(5.6vw, 1.67rem); }
   .plate { padding: 1.6rem 1.5rem; }
   #sound { position: absolute; right: 1.1rem; top: 1.1rem; }      /* a phone has no room for it beside the words */
+}
+
+@supports (height: 1svh) { @media (max-width: 860px) and (min-height: 30.01rem) {      /* a phone with its bars: the trailer stands on the first screen whole. svh, so nothing jumps when the bars fold away */
+  .hero { --head: clamp(8rem, calc(8rem + (100svh - 41.5rem) * .3), 9.6rem); }
+  .hero .pack { margin-top: 0; height: clamp(5.4rem, calc(5.4rem + (100svh - 41.5rem) * .5), 8rem); } .lead + p { margin-top: .4rem; }
+} }
+@media (max-width: 860px) and (max-height: 30rem) {      /* a phone on its side: the die lies on the first screen too */
+  .hero { --gw: 100vw; --head: 5.2rem; --tw: min(var(--wide), 96vh); } .lead { margin-top: .3rem; }
 }
 
 @media (max-width: 350px) {

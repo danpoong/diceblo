@@ -55,10 +55,10 @@ film.addEventListener('ended', () => film.load());      // back to its first pic
 // ------------------------------------------------ the die
 
 const stops = $$('.stop'), light = room => room.classList.add('lit'), hint = $('.hint'), tally = $('.tally');
-let table = null, loud = false, shots = 0, down = 0;
+let table = null, loud = false, shots = 0, down = 0, before = -1;      // before: how many were down when the visitor let go
 
 const say = t => { if (hint.textContent !== t) hint.textContent = t; };
-const count = () => { tally.textContent = down && `You flattened ${down === 1 ? 'one' : down} of them ${shots ? 'on the way here.' : 'just by scrolling. Now pull it back and let go.'}` || ''; };
+const count = () => { tally.textContent = down && `You flattened ${down === 1 ? 'one demon' : down + ' demons'} ${shots ? 'on the way here.' : 'just by scrolling. Now pull it back and let go.'}` || ''; };
 const flat = () => { root.classList.remove('table'); root.classList.add('flat'); $('#sound').hidden = true; };
 const begin = () => {
 if (window.Table) table = Table.start({
@@ -67,12 +67,12 @@ if (window.Table) table = Table.start({
   packs: $$('.pack').map(el => ({ el, kind: el.dataset.kind, n: +(small.matches ? el.dataset.small : el.dataset.n), stop: rooms.indexOf(el.closest('.room')) })),
   gates: rooms.map((el, i) => ({ el: $('.gate', el), stop: i })),
   walls: small.matches ? [] : $$('.say p:not(.lead), .text, .try, #four .text p, #four li, #four blockquote'),      // on a phone the words fill the room: there it rolls over them
-  solid: $$('.plates, .notes, .porthole'), floor: $('main'), held: 'a, button, p, li, blockquote, figcaption',
+  solid: $$('.plates, .notes, .porthole'), floor: $('main'), held: 'a, button, p, li, blockquote',
   on: {
     ready() { root.classList.add('table'); $('#sound').hidden = false; },
     fail: flat,
-    land(stop) { if (stop !== null && rooms[stop]) light(rooms[stop]); if (shots && !down) say('Missed. It happens.'); },
-    shoot() { shots++; count(); }, tap() { if (!shots) say('Hold it, pull back, let go.'); },
+    land(stop) { if (stop !== null && rooms[stop]) light(rooms[stop]); if (before === down) say('Missed. It happens.'); before = -1; },
+    shoot() { shots++; if (before < 0) before = down; count(); }, tap() { if (!shots) say('Hold it, pull back, let go.'); },
     hit(total) { down = total; count(); if (shots) say(shots > 1 ? 'See? Keep going down.' : 'There you go.'); },
   },
 });
